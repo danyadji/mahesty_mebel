@@ -1,0 +1,19 @@
+/vendor/
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Laravel
+.env
+.env.backup
+.env.production
+*.log
+/public/storage
+/storage/*.key
+/vendor
+.idea
+.vscode
+*.zip
+*.tar.gz
+*.rar
+*.sql
