@@ -205,6 +205,47 @@
                 margin-bottom: 15px;
             }
         }
+
+        /* Varian buttons premium styles */
+        .variant-btn {
+            padding: 10px 18px;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+            background: #fff;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: left;
+            min-width: 120px;
+            font-weight: 600;
+            color: #444;
+            outline: none;
+        }
+
+        .variant-btn:hover {
+            border-color: #8A7650;
+            background: #fcfbf9;
+            transform: translateY(-1px);
+        }
+
+        .variant-btn.active {
+            border-color: #8A7650;
+            background: #ECE7D1;
+            color: #8A7650;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(138, 118, 80, 0.15);
+        }
+
+        .variant-btn small {
+            display: block;
+            margin-top: 4px;
+            color: #28a745;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        
+        .variant-btn.active small {
+            color: #1e7e34;
+        }
     </style>
 @endsection
 
@@ -251,8 +292,8 @@
 
                 variantButtons.forEach(btn => {
                     btn.addEventListener('click', function() {
-                        variantButtons.forEach(b => b.style.boxShadow = 'none');
-                        this.style.boxShadow = '0 4px 12px rgba(0,0,0,0.08)';
+                        variantButtons.forEach(b => b.classList.remove('active'));
+                        this.classList.add('active');
                         const id = this.dataset.id;
                         const price = this.dataset.price;
                         const stock = parseInt(this.dataset.stock) || 0;
@@ -301,14 +342,14 @@
                 </div>
 
                 <div class="actions" style="flex-direction: column; align-items: flex-start;">
-                    <div style="margin-bottom:12px">
+                    <div style="margin-bottom:18px">
                         @if ($product->details()->count() > 0)
-                            <label style="display:block;margin-bottom:6px;font-weight:600">Pilih Varian</label>
-                            <div id="variant-buttons" style="display:flex;gap:8px;flex-wrap:wrap;">
+                            <label style="display:block;margin-bottom:10px;font-weight:700;color:#8A7650;">Pilih Varian Produk:</label>
+                            <div id="variant-buttons" style="display:flex;gap:12px;flex-wrap:wrap;">
                                 @foreach ($product->details as $d)
-                                    <button type="button" class="variant-btn" data-id="{{ $d->id }}" data-price="{{ $d->price }}" data-stock="{{ $d->stock }}" style="padding:8px 10px;border-radius:6px;border:1px solid #ddd;background:#fff;cursor:pointer">
-                                        {{ $d->name }}{{ $d->size ? ' (' . $d->size . ')' : '' }}<br>
-                                        <small style="color:#28a745">Rp{{ number_format($d->price,0,',','.') }}</small>
+                                    <button type="button" class="variant-btn" data-id="{{ $d->id }}" data-price="{{ $d->price }}" data-stock="{{ $d->stock }}">
+                                        {{ $d->name }}{{ $d->size ? ' (' . $d->size . ')' : '' }}
+                                        <small>Rp{{ number_format($d->price,0,',','.') }}</small>
                                     </button>
                                 @endforeach
                             </div>

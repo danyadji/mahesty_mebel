@@ -73,6 +73,9 @@
     <div class="data-card" style="background: white; border-radius: 12px; box-shadow: 0 5px 20px rgba(138, 118, 80, 0.15); overflow: hidden; margin: 0 auto; border: 1px solid rgba(219, 206, 165, 0.5);">
         <div class="data-header" style="background: #8A7650; color: #ffffff; padding: 25px 35px; display: flex; justify-content: space-between; align-items: center;">
             <h3 class="data-title" style="margin: 0; font-size: 1.4rem; font-weight: 700; color: #ffffff;"><i class="fas fa-boxes"></i> Detail Varian: {{ $barang->name }}</h3>
+            <a href="{{ route('admin.barang.details.create', $barang->id) }}" class="action-btn" style="background-color: #8E977D; color: white; font-weight: 600; text-decoration: none;">
+                <i class="fas fa-plus"></i> Tambah Varian
+            </a>
         </div>
 
         <div style="padding: 35px;">
@@ -100,9 +103,18 @@
                             <td><strong>Rp {{ number_format($d->price,0,',','.') }}</strong></td>
                             <td><span class="variant-stock"><i class="fas fa-cubes"></i> &nbsp;{{ $d->stock }} pcs</span></td>
                             <td>
-                                <a href="{{ route('admin.barang.details.edit', ['barang' => $barang->id, 'detail' => $d->id]) }}" class="action-btn btn-edit-variant">
-                                    <i class="fas fa-edit"></i> Edit
-                                </a>
+                                <div style="display: flex; gap: 8px;">
+                                    <a href="{{ route('admin.barang.details.edit', ['barang' => $barang->id, 'detail' => $d->id]) }}" class="action-btn btn-edit-variant">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </a>
+                                    <form action="{{ route('admin.barang.details.destroy', ['barang' => $barang->id, 'detail' => $d->id]) }}" method="POST" style="display: inline;" onsubmit="return confirm('Yakin hapus varian ini?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="action-btn btn-delete">
+                                            <i class="fas fa-trash"></i> Hapus
+                                        </button>
+                                    </form>
+                                </div>
                             </td>
                         </tr>
                     @endforeach
