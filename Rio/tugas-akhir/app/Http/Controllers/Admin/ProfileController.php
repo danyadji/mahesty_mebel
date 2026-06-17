@@ -12,15 +12,7 @@ use Illuminate\Support\Facades\Hash;
 
 class ProfileController extends Controller
 {
-    public function __construct()
-    {
-        $this->middleware(function ($request, $next) {
-            if (Auth::user()->role !== 'admin') {
-                abort(403, 'Unauthorized action.');
-            }
-            return $next($request);
-        });
-    }
+
 
     /**
      * Menampilkan halaman profil admin dengan notifikasi dan daftar pelanggan.

@@ -293,7 +293,9 @@
             }
 
             // Disable tombol saat proses update
-            const quantityContainer = document.querySelector(`#quantity-${productId}`).closest('.cart-item-quantity');
+            const quantityInput = document.getElementById(`quantity-${productId}`);
+            if (!quantityInput) return;
+            const quantityContainer = quantityInput.closest('.cart-item-quantity');
             const buttons = quantityContainer.querySelectorAll('button');
             buttons.forEach(btn => btn.disabled = true);
 
@@ -339,8 +341,8 @@
                         const newTotal = data.total_raw;
                         document.getElementById('cart-total').textContent = 'Rp ' + newTotal.toLocaleString('id-ID');
 
-                        // Update cartItems array untuk sync data
-                        const currentItem = cartItems.find(i => i.id === productId);
+                        // Update cartItems array untuk sync data (menggunakan string comparison agar tipe data cocok)
+                        const currentItem = cartItems.find(i => String(i.id) === String(productId));
                         if (currentItem) {
                             currentItem.quantity = newQuantity;
                             // Update stock dari response jika ada
@@ -350,13 +352,13 @@
                         }
 
                         // Update tombol +/- berdasarkan stok menggunakan ID
-                        const minusBtn = document.querySelector(`#btn-minus-${productId}`);
-                        const plusBtn = document.querySelector(`#btn-plus-${productId}`);
+                        const minusBtn = document.getElementById(`btn-minus-${productId}`);
+                        const plusBtn = document.getElementById(`btn-plus-${productId}`);
 
                         // Update disabled state dan onclick untuk tombol minus
                         if (minusBtn) {
                             minusBtn.disabled = newQuantity <= 1;
-                            minusBtn.setAttribute('onclick', `updateQuantity(${productId}, ${newQuantity - 1})`);
+                            minusBtn.setAttribute('onclick', `updateQuantity('${productId}', ${newQuantity - 1})`);
                         }
 
                         // Update disabled state dan onclick untuk tombol plus
@@ -367,7 +369,7 @@
                             const canAddMore = newQuantity < maxStock;
                             plusBtn.disabled = !canAddMore;
                             // Update onclick dengan nilai baru yang sudah di-increment
-                            plusBtn.setAttribute('onclick', `updateQuantity(${productId}, ${newQuantity + 1})`);
+                            plusBtn.setAttribute('onclick', `updateQuantity('${productId}', ${newQuantity + 1})`);
                             console.log('Updated plus button:', {
                                 productId,
                                 newQuantity,

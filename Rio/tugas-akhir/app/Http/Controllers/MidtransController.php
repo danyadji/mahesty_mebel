@@ -268,9 +268,15 @@ class MidtransController extends Controller
                 if ($orderItem->product_item_detail_id) {
                     $detail = ProductItemDetail::find($orderItem->product_item_detail_id);
                     if ($detail) {
-                        $detail->decrement('stock', $orderItem->quantity);
-                        $detail->refresh();
-                        $currentStock = $detail->stock;
+                        $originalStock = $detail->stock;
+                        $newStock = max(0, $originalStock - $orderItem->quantity);
+                        
+                        if (($originalStock - $orderItem->quantity) < 0) {
+                            \Log::warning("Stok varian '{$detail->name}' kurang dari jumlah pembelian. Stok sebelumnya: {$originalStock}, Pembelian: {$orderItem->quantity}. Stok diset ke 0.");
+                        }
+
+                        $detail->update(['stock' => $newStock]);
+                        $currentStock = $newStock;
                         
                         $product = ProductItem::find($orderItem->product_item_id);
                         $productName = $product ? $product->name : 'Unknown Product';
@@ -279,9 +285,15 @@ class MidtransController extends Controller
                 } else {
                     $product = ProductItem::find($orderItem->product_item_id);
                     if ($product) {
-                        $product->decrement('stock', $orderItem->quantity);
-                        $product->refresh();
-                        $currentStock = $product->stock;
+                        $originalStock = $product->stock;
+                        $newStock = max(0, $originalStock - $orderItem->quantity);
+
+                        if (($originalStock - $orderItem->quantity) < 0) {
+                            \Log::warning("Stok produk '{$product->name}' kurang dari jumlah pembelian. Stok sebelumnya: {$originalStock}, Pembelian: {$orderItem->quantity}. Stok diset ke 0.");
+                        }
+
+                        $product->update(['stock' => $newStock]);
+                        $currentStock = $newStock;
                         $productName = $product->name;
                     }
                 }

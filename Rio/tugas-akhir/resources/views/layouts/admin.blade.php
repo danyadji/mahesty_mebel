@@ -18,8 +18,7 @@
         href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
         rel="stylesheet">
 
-    <!-- Toastr CSS -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+
 
     <!-- Custom styles for this template-->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/startbootstrap-sb-admin-2/4.1.4/css/sb-admin-2.min.css"
@@ -178,8 +177,6 @@
                     <span>Transaksi</span>
                     @if ($sidebarUnprocessedCount > 0)
                         <span class="notification-badge">{{ $sidebarUnprocessedCount }}</span>
-                    @elseif ($sidebarBestsellersCount > 0)
-                        <span class="notification-badge warning">{{ $sidebarBestsellersCount }}</span>
                     @endif
                 </a>
             </li>
@@ -268,33 +265,37 @@
                 <div class="container-fluid">
 
                     <!-- Flash Messages -->
-                    @if (Session::has('success'))
-                        <script>
-                            document.addEventListener('DOMContentLoaded', function() {
-                                toastr.success('{{ Session::get('success') }}');
-                            });
-                        </script>
+                    @if (session('success'))
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            {{ session('success') }}
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
                     @endif
-                    @if (Session::has('error'))
-                        <script>
-                            document.addEventListener('DOMContentLoaded', function() {
-                                toastr.error('{{ Session::get('error') }}');
-                            });
-                        </script>
+                    @if (session('error'))
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            {{ session('error') }}
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
                     @endif
-                    @if (Session::has('warning'))
-                        <script>
-                            document.addEventListener('DOMContentLoaded', function() {
-                                toastr.warning('{{ Session::get('warning') }}');
-                            });
-                        </script>
+                    @if (session('warning'))
+                        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                            {{ session('warning') }}
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
                     @endif
-                    @if (Session::has('info'))
-                        <script>
-                            document.addEventListener('DOMContentLoaded', function() {
-                                toastr.info('{{ Session::get('info') }}');
-                            });
-                        </script>
+                    @if (session('info'))
+                        <div class="alert alert-info alert-dismissible fade show" role="alert">
+                            {{ session('info') }}
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
                     @endif
 
                     <!-- Page Title & Breadcrumb -->
@@ -307,7 +308,7 @@
                             @if (View::hasSection('breadcrumb'))
                                 <nav style="margin-top: 8px; font-size: 0.9rem; color: #666;">
                                     <a href="{{ route('admin.index') }}"
-                                        style="color: #ff0000; text-decoration: none;">Dashboard</a>
+                                        style="color: #8A7650; text-decoration: none; font-weight: 600;">Dashboard</a>
                                     / <span style="color: #666;">@yield('breadcrumb')</span>
                                 </nav>
                             @endif
@@ -355,61 +356,8 @@
     <!-- Core plugin JavaScript-->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
 
-    <!-- Toastr JS -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
-
     <!-- Custom scripts for all pages-->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/startbootstrap-sb-admin-2/4.1.4/js/sb-admin-2.min.js"></script>
-
-    <script>
-        // Toastr Configuration
-        toastr.options = {
-            "closeButton": true,
-            "debug": false,
-            "newestOnTop": true,
-            "progressBar": true,
-            "positionClass": "toast-top-right",
-            "preventDuplicates": false,
-            "onclick": null,
-            "showDuration": "300",
-            "hideDuration": "1000",
-            "timeOut": "7000",
-            "extendedTimeOut": "1000",
-            "showEasing": "swing",
-            "hideEasing": "linear",
-            "showMethod": "fadeIn",
-            "hideMethod": "fadeOut"
-        };
-
-        // Show Toastr notifications for session messages
-        document.addEventListener('DOMContentLoaded', function() {
-            @if (session('success'))
-                toastr.success('{{ session('success') }}', 'Berhasil!', {
-                    timeOut: 5000
-                });
-            @endif
-
-            @if (session('error'))
-                toastr.error('{{ session('error') }}', 'Gagal!', {
-                    timeOut: 5000
-                });
-            @endif
-
-            @if (session('warning'))
-                toastr.warning('{{ session('warning') }}', 'Perhatian!', {
-                    timeOut: 5000
-                });
-            @endif
-
-            @if (session('info'))
-                toastr.info('{{ session('info') }}', 'Informasi', {
-                    timeOut: 5000
-                });
-            @endif
-        });
-
-        // Removed critical stock popup notification
-    </script>
 
     @yield('scripts')
 
